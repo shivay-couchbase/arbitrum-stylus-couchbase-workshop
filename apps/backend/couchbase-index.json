@@ -1,0 +1,135 @@
+{
+  "type": "fulltext-index",
+  "name": "nft-vectors.nft-vectors-index",
+  "sourceType": "gocbcore",
+  "sourceName": "nft-vectors",
+  "planParams": {
+    "maxPartitionsPerPIndex": 512,
+    "indexPartitions": 1
+  },
+  "params": {
+    "doc_config": {
+      "docid_prefix_delim": "",
+      "docid_regexp": "",
+      "mode": "scope.collection.type_field",
+      "type_field": "type"
+    },
+    "mapping": {
+      "analysis": {},
+      "default_analyzer": "standard",
+      "default_datetime_parser": "dateTimeOptional",
+      "default_field": "_all",
+      "default_mapping": {
+        "dynamic": false,
+        "enabled": false
+      },
+      "default_type": "_default",
+      "docvalues_dynamic": false,
+      "index_dynamic": false,
+      "store_dynamic": false,
+      "type_field": "_type",
+      "types": {
+        "gameoflife.mints": {
+          "dynamic": false,
+          "enabled": true,
+          "properties": {
+            "contract": {
+              "dynamic": false,
+              "enabled": true,
+              "fields": [
+                {
+                  "analyzer": "keyword",
+                  "index": true,
+                  "name": "contract",
+                  "store": true,
+                  "type": "text"
+                }
+              ]
+            },
+            "tokenId": {
+              "dynamic": false,
+              "enabled": true,
+              "fields": [
+                {
+                  "index": true,
+                  "name": "tokenId",
+                  "store": true,
+                  "type": "number"
+                }
+              ]
+            },
+            "owner": {
+              "dynamic": false,
+              "enabled": true,
+              "fields": [
+                {
+                  "analyzer": "keyword",
+                  "index": true,
+                  "name": "owner",
+                  "store": true,
+                  "type": "text"
+                }
+              ]
+            },
+            "svg": {
+              "dynamic": false,
+              "enabled": true,
+              "fields": [
+                {
+                  "analyzer": "standard",
+                  "index": true,
+                  "name": "svg",
+                  "store": true,
+                  "type": "text"
+                }
+              ]
+            },
+            "vector_embedding": {
+              "dynamic": false,
+              "enabled": true,
+              "fields": [
+                {
+                  "dims": 1536,
+                  "index": true,
+                  "name": "vector_embedding",
+                  "similarity": "dot_product",
+                  "type": "vector"
+                }
+              ]
+            },
+            "created_at": {
+              "dynamic": false,
+              "enabled": true,
+              "fields": [
+                {
+                  "index": true,
+                  "name": "created_at",
+                  "store": true,
+                  "type": "datetime"
+                }
+              ]
+            },
+            "type": {
+              "dynamic": false,
+              "enabled": true,
+              "fields": [
+                {
+                  "analyzer": "keyword",
+                  "index": true,
+                  "name": "type",
+                  "store": true,
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "store": {
+      "indexType": "scorch",
+      "segmentVersion": 16
+    }
+  },
+  "sourceParams": {}
+}

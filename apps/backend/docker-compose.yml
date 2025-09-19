@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  nft-vector-backend:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - COUCHBASE_HOSTNAME=${COUCHBASE_HOSTNAME}
+      - COUCHBASE_USERNAME=${COUCHBASE_USERNAME}
+      - COUCHBASE_PASSWORD=${COUCHBASE_PASSWORD}
+      - COUCHBASE_BUCKET=${COUCHBASE_BUCKET:-nft-vectors}
+      - COUCHBASE_SCOPE=${COUCHBASE_SCOPE:-gameoflife}
+      - COUCHBASE_COLLECTION=${COUCHBASE_COLLECTION:-mints}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - PORT=8000
+      - HOST=0.0.0.0
+    volumes:
+      - .:/app
+    restart: unless-stopped

@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: nft-vector-backend
+    env: python
+    plan: starter
+    buildCommand: |
+      pip install --upgrade pip
+      pip install --no-cache-dir -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: PORT
+        value: 8000
+      - key: HOST
+        value: 0.0.0.0
+      - key: COUCHBASE_HOSTNAME
+        sync: false
+      - key: COUCHBASE_USERNAME
+        sync: false
+      - key: COUCHBASE_PASSWORD
+        sync: false
+      - key: COUCHBASE_BUCKET
+        value: nft-vectors
+      - key: COUCHBASE_SCOPE
+        value: gameoflife
+      - key: COUCHBASE_COLLECTION
+        value: mints
+      - key: COUCHBASE_FAVORITES_COLLECTION
+        value: favorites
+      - key: COUCHBASE_ACTIVITY_COLLECTION
+        value: activity
+      - key: OPENAI_API_KEY
+        sync: false
